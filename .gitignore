@@ -72,3 +72,21 @@ Assets/EasierVRAssets.meta
 Assets/UnityUtils.meta
 
 UserSettings/Layouts/default-2022.dwlt
+
+# Video files
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[aA][vV][iI]
+*.[mM][kK][vV]
+*.[wW][eE][bB][mM]
+*.[wW][mM][vV]
+*.[fF][lL][vV]
+*.[mM]4[vV]
+*.[mM][pP][eE][gG]
+*.[mM][pP][gG]
+
+# Zip / archive files
+*.[zZ][iI][pP]
+
+# Rendered frames
+/frames/

@@ -1,0 +1,58 @@
+{
+  "workspace": "livestreet-20s",
+  "rows": 357,
+  "tracks": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "6",
+    "10",
+    "10.1",
+    "11",
+    "12",
+    "12.1",
+    "13",
+    "16",
+    "19",
+    "21",
+    "24",
+    "24.1",
+    "25",
+    "26",
+    "27",
+    "27.1",
+    "29",
+    "31",
+    "33",
+    "34",
+    "38",
+    "41"
+  ],
+  "frames": [
+    1,
+    100
+  ],
+  "fps": 5,
+  "timestamp": "seconds from the start of the extracted window = (frame - 1) / fps",
+  "coordinate_frame": {
+    "x": "along the filmer's overall heading",
+    "y": "filmer's left",
+    "z": "up from the fitted floor",
+    "handedness": "right-handed",
+    "units": "approximate meters",
+    "scale": "1.9754 m per COLMAP unit, assuming the phone was 1.45 m above the floor"
+  },
+  "columns": {
+    "track": "ByteTrack id; '<id>.<n>' = a new person after an id switch was detected and split off",
+    "source": "ground = ankle ray onto the fitted floor; depth = calibrated DA3 depth fallback; empty = no ground position this frame",
+    "ground_x_m/ground_y_m": "raw per-frame ground position",
+    "smooth_x_m/smooth_y_m": "RTS-smoothed ground position (gap-aware, physical motion model)",
+    "chest_x_m/y_m/z_m": "3D shoulder midpoint, keypoint ray intersected with a vertical plane through the ground position",
+    "cam_*": "camera position and bearing for this frame (same values as <workspace>_camera_motion.csv)",
+    "rel_forward_m/rel_left_m": "person (smoothed, else raw) relative to the camera, rotated into the camera's bearing",
+    "distance_m": "horizontal distance from camera to person",
+    "bearing_rel_deg": "direction to the person relative to the camera's view direction; + = filmer's left"
+  },
+  "generated_by": "utils/export_tracks_merged.py"
+}

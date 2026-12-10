@@ -1,0 +1,74 @@
+{
+  "workspace": "livestreet-20s",
+  "generated_by": "utils/export_unity_scene.py",
+  "files": {
+    "livestreet-20s_scene.glb": "environment + animated pedestrians (skeleton + oriented floor root) + animated filmer camera; one animation, 'Replay'. Import with glTFast.",
+    "livestreet-20s_environment.glb": "environment mesh only (vertex colours as COLOR_0, KHR_materials_unlit)",
+    "livestreet-20s_camera.csv": "filmer camera per frame: position, rotation quaternion (Unity x,y,z,w), forward vector, vertical field of view",
+    "livestreet-20s_pedestrians.csv": "per track per frame: floor root position (pos_y = 0), yaw, speed",
+    "livestreet-20s_keypoints.csv": "per track per frame: 3D body keypoints (COCO-17 + chest), 'plane' method"
+  },
+  "coordinates": {
+    "system": "Unity: left-handed, +X = filmer's right, +Y = up, +Z = filmer's overall heading; the GLB lands in the same frame after glTFast import",
+    "origin": "on the floor below the filmer's first camera position",
+    "units": "approximate metres; scale from the assumed phone height of 1.45 m",
+    "floor": "fitted ground plane at y = 0",
+    "yaw_deg": "rotation about +Y, clockwise seen from above, 0 = +Z, in (-180, 180] (Quaternion.Euler(0, yaw, 0))",
+    "camera_rotation": "Unity camera convention: local +Z forward, +Y up"
+  },
+  "timing": {
+    "fps": 5,
+    "time_s": "(frame - 1) / fps",
+    "video_time_s": "0 + time_s, in the source clip",
+    "frames": 100,
+    "duration_s": 19.8
+  },
+  "camera_intrinsics": {
+    "width_px": 1920,
+    "height_px": 1080,
+    "focal_px": 1543.3512150700167,
+    "cx_px": 960.0,
+    "cy_px": 540.0,
+    "vfov_deg": 38.569,
+    "hfov_deg": 63.765,
+    "model_id": 2,
+    "radial_k1": 0.006595193336211055
+  },
+  "environment": {
+    "frames_fused": 42,
+    "min_r2": 0.8,
+    "every": 1,
+    "voxel_m": 0.05,
+    "max_depth_m": 15.0,
+    "triangles": 399999
+  },
+  "pedestrians": {
+    "count": 24,
+    "tracks": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6",
+      "10",
+      "10.1",
+      "11",
+      "12",
+      "13",
+      "16",
+      "19",
+      "21",
+      "24",
+      "25",
+      "26",
+      "27",
+      "27.1",
+      "29",
+      "31",
+      "33",
+      "34",
+      "38",
+      "41"
+    ]
+  }
+}

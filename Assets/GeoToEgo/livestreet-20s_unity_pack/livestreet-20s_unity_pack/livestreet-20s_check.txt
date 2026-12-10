@@ -1,0 +1,2 @@
+wrote /home/kai/minimap/exports/livestreet-20s_unity_pack/livestreet-20s_check.jpg: frames [21, 41, 60, 80], mesh covers 55%, 50%, 78%, 73% of the view
+floor under pedestrian roots (268 samples): median -0.167 m, |gap| p50 0.167 m, p90 0.346 m (0 = mesh floor exactly on the fitted ground plane the characters stand on)

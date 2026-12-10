@@ -157,6 +157,7 @@ public class PedestrianRVO : Entity
         m_avoidanceRadius = m_radiusOfAvoidance;
         m_aggression.Randomize();           // How aggressive are we with penalized directions?
         m_maxTranslateSpeed.Randomize();             // How fast can we go at max?
+        //m_maxTranslateSpeed.value = 0.6f;
 
         // Initialize the directions
         m_directionsTemplate = RVO.Utils.CreateDirections2D(m_numDirections, m_maxTranslateSpeed);

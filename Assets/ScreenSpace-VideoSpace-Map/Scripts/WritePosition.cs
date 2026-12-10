@@ -18,6 +18,7 @@ public class WritePosition : MonoBehaviour
     private float interval;
     private float timer = 0f;
     private int captureCount = 0;
+    private CSVWriter capture_writer;    // Which frame each screenshot came from
 
     void Start()
     {
@@ -25,6 +26,12 @@ public class WritePosition : MonoBehaviour
         {
             interval = 1f / targetFPS;
             System.IO.Directory.CreateDirectory(outputDir);
+            capture_writer = new CSVWriter {
+                fileName = ZMQCoordinator.current != null ? $"captures_{ZMQCoordinator.current.runId}" : "captures",
+                dirName = "Sync",
+                columns = new List<string> { "capture", "frame" }
+            };
+            capture_writer.Initialize();
         }
     }
 
@@ -38,6 +45,9 @@ public class WritePosition : MonoBehaviour
                 ScreenCapture.CaptureScreenshot(
                     $"{outputDir}/frame_{captureCount:D4}.png"
                 );
+                capture_writer.AddPayload(captureCount);
+                capture_writer.AddPayload(Time.frameCount);
+                capture_writer.WriteLine();
                 captureCount++;
                 timer = 0f;
             }
@@ -49,5 +59,6 @@ public class WritePosition : MonoBehaviour
     void OnDestroy()
     {
         writer.Disable();
+        capture_writer?.Disable();
     }
 }

@@ -1,0 +1,42 @@
+{
+  "source_video": "clip.mp4",
+  "workspace": "livestreet-20s",
+  "rows": 100,
+  "frames_missing_from_reconstruction": [],
+  "fps": 5,
+  "timestamp": "seconds from the start of the source video = start_time + (frame - 1) / fps",
+  "start_time_s": 0.0,
+  "coordinate_frame": {
+    "x": "along the filmer's overall heading (first -> last camera position), projected onto the ground plane",
+    "y": "filmer's left, in the ground plane",
+    "z": "up, height above the fitted ground plane",
+    "handedness": "right-handed"
+  },
+  "units": "approximate meters",
+  "scale": {
+    "meters_per_colmap_unit": 1.9754373498314701,
+    "basis": "phone assumed 1.45 m above the fitted ground plane"
+  },
+  "bearing": "camera optical axis projected onto the ground plane, degrees from +x; positive = left; unwrapped",
+  "deltas": "difference from the previous row; 0 on the first row",
+  "derived_smoothing": "Savitzky-Golay, window 5 frames (1.0 s), polyorder 2",
+  "columns": {
+    "frame": "pipeline frame number (1-based)",
+    "timestamp_s": "seconds from the start of the source video",
+    "x_m, y_m, z_m": "camera position (x along overall heading, y left, z height above ground)",
+    "dx_m, dy_m, dz_m": "raw change in position since the previous frame",
+    "bearing_deg": "where the camera looks, in the ground plane, degrees from +x; positive = left",
+    "dbearing_deg": "raw change in bearing since the previous frame; positive = turned left",
+    "speed_mps": "horizontal walking speed (smoothed)",
+    "travel_heading_deg": "direction of walking (smoothed velocity), degrees from +x; positive = left",
+    "travel_turn_rate_dps": "rate of change of travel heading, deg/s; positive = path curving left",
+    "curvature_1pm": "path curvature, 1/m (turn rate / speed; speed floored at 0.2 m/s); positive = left",
+    "lateral_velocity_mps": "velocity along y (sideways relative to the overall heading); positive = drifting left",
+    "bearing_rate_dps": "rate of change of camera bearing, deg/s (smoothed); positive = turning to look left",
+    "gaze_offset_deg": "camera bearing minus travel heading; positive = looking left of where walking",
+    "pitch_deg": "camera pitch; positive = looking up, negative = looking down",
+    "steer": "left/right/straight from travel_turn_rate_dps with a 5.0 deg/s threshold",
+    "look": "left/right/steady from bearing_rate_dps with a 5.0 deg/s threshold"
+  },
+  "generated_by": "utils/export_camera_motion.py"
+}
